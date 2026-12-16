@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:17:5 › healed v2 (265ms)
+
+  1 passed (1.2s)
