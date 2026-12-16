@@ -1,0 +1,83 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Mathematic\Gamshig\Semister4\Programm_turshilt\Lab14_AI\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Mathematic\Gamshig\Semister4\Programm_turshilt\Lab14_AI
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+tests_ai/test_validators.py::test_email[a@b.co-True] PASSED              [  5%]
+tests_ai/test_validators.py::test_email[first.last@sub.x.co-True] PASSED [ 11%]
+tests_ai/test_validators.py::test_email[-False] PASSED                   [ 16%]
+tests_ai/test_validators.py::test_email[abc-False] PASSED                [ 22%]
+tests_ai/test_validators.py::test_email[a@b@c.co-False] FAILED           [ 27%]
+tests_ai/test_validators.py::test_email[a.b@local-False] FAILED          [ 33%]
+tests_ai/test_validators.py::test_email[@b.co-False] FAILED              [ 38%]
+tests_ai/test_validators.py::test_email[a@test.com-False] PASSED         [ 44%]
+tests_ai/test_validators.py::test_email[a@sub.test.com-True] PASSED      [ 50%]
+tests_ai/test_validators.py::test_email[a@.com-True] PASSED              [ 55%]
+tests_ai/test_validators.py::test_email[A@TEST.COM-True] PASSED          [ 61%]
+tests_ai/test_validators.py::test_password[-weak] PASSED                 [ 66%]
+tests_ai/test_validators.py::test_password[abcdef1-weak] PASSED          [ 72%]
+tests_ai/test_validators.py::test_password[abcdefgh-medium] PASSED       [ 77%]
+tests_ai/test_validators.py::test_password[12345678-medium] PASSED       [ 83%]
+tests_ai/test_validators.py::test_password[!!!!!!!!-medium] PASSED       [ 88%]
+tests_ai/test_validators.py::test_password[abcdefg1-strong] PASSED       [ 94%]
+tests_ai/test_validators.py::test_password[1!abcdef!-strong] PASSED      [100%]
+
+================================== FAILURES ===================================
+_________________________ test_email[a@b@c.co-False] __________________________
+
+value = 'a@b@c.co', expected = False
+
+    @pytest.mark.parametrize("value,expected", [
+        ("a@b.co", True), ("first.last@sub.x.co", True),
+        ("", False), ("abc", False), ("a@b@c.co", False),
+        ("a.b@local", False), ("@b.co", False),
+        ("a@test.com", False), ("a@sub.test.com", True),
+        ("a@.com", True), ("A@TEST.COM", True),
+    ])
+    def test_email(value, expected):
+>       assert is_valid_email(value) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.co')
+
+tests_ai\test_validators.py:13: AssertionError
+_________________________ test_email[a.b@local-False] _________________________
+
+value = 'a.b@local', expected = False
+
+    @pytest.mark.parametrize("value,expected", [
+        ("a@b.co", True), ("first.last@sub.x.co", True),
+        ("", False), ("abc", False), ("a@b@c.co", False),
+        ("a.b@local", False), ("@b.co", False),
+        ("a@test.com", False), ("a@sub.test.com", True),
+        ("a@.com", True), ("A@TEST.COM", True),
+    ])
+    def test_email(value, expected):
+>       assert is_valid_email(value) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a.b@local')
+
+tests_ai\test_validators.py:13: AssertionError
+___________________________ test_email[@b.co-False] ___________________________
+
+value = '@b.co', expected = False
+
+    @pytest.mark.parametrize("value,expected", [
+        ("a@b.co", True), ("first.last@sub.x.co", True),
+        ("", False), ("abc", False), ("a@b@c.co", False),
+        ("a.b@local", False), ("@b.co", False),
+        ("a@test.com", False), ("a@sub.test.com", True),
+        ("a@.com", True), ("A@TEST.COM", True),
+    ])
+    def test_email(value, expected):
+>       assert is_valid_email(value) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai\test_validators.py:13: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai/test_validators.py::test_email[a@b@c.co-False] - AssertionErr...
+FAILED tests_ai/test_validators.py::test_email[a.b@local-False] - AssertionEr...
+FAILED tests_ai/test_validators.py::test_email[@b.co-False] - AssertionError:...
+======================== 3 failed, 15 passed in 0.18s =========================
