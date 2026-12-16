@@ -1,0 +1,2 @@
+python check_data.py users.csv -> exit 0
+python check_data.py users-bad.csv -> exit 1
