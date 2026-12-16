@@ -103,3 +103,9 @@ def test_cutoff_and_invalid():
 
 def test_singleton():
     assert staff.k_anonymity(rows_of(row(), row(firstname="Дорж"), row(education="Доктор"))) == [4]
+
+
+def test_optional_whitespace_is_a_placeholder():
+    data = rows_of(row(room=" "), row(ext_phone="  "))
+    assert staff.check_completeness(data) == [(2, "C1 room"), (3, "C1 ext_phone")]
+    assert staff.check_validity(data) == []

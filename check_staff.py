@@ -65,7 +65,7 @@ def check_uniqueness(rows):
 
 def check_completeness(rows):
     return [(n, "C1 " + k) for n, r in rows for k, v in r.items()
-            if missing(v) and (k not in OPTIONAL or v.strip())]
+            if missing(v) and (k not in OPTIONAL or v != "")]
 
 
 def check_validity(rows):

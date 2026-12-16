@@ -20,6 +20,7 @@
   Мөр 85: C1 ext_phone
   Мөр 91: C1 room
   Мөр 94: C1 ext_phone
+  Мөр 95: C1 room
   Мөр 105: C1 email
   Мөр 141: C1 email
   Мөр 143: C1 email
@@ -87,7 +88,7 @@
 ДҮГНЭЛТ (нийт 296 мөр)
 Хэмжүүр         Зөрчилтэй мөр     Оноо
 Uniqueness                 10    96.6%
-Completeness               17    94.3%
+Completeness               18    93.9%
 Validity                   14    95.3%
 Consistency                19    93.6%
 Accuracy                    5    98.3%
