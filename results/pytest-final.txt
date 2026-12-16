@@ -1,0 +1,54 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Mathematic\Gamshig\Semister4\Programm_turshilt\Lab14_AI\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Mathematic\Gamshig\Semister4\Programm_turshilt\Lab14_AI
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 44 items
+
+tests_ai/test_validators.py::test_email[a@b.co-True] PASSED              [  2%]
+tests_ai/test_validators.py::test_email[first.last@sub.x.co-True] PASSED [  4%]
+tests_ai/test_validators.py::test_email[-False] PASSED                   [  6%]
+tests_ai/test_validators.py::test_email[abc-False] PASSED                [  9%]
+tests_ai/test_validators.py::test_email[a@b@c.co-False] PASSED           [ 11%]
+tests_ai/test_validators.py::test_email[a.b@local-False] PASSED          [ 13%]
+tests_ai/test_validators.py::test_email[@b.co-False] PASSED              [ 15%]
+tests_ai/test_validators.py::test_email[a@test.com-False] PASSED         [ 18%]
+tests_ai/test_validators.py::test_email[a@sub.test.com-True] PASSED      [ 20%]
+tests_ai/test_validators.py::test_email[a@.com-True] PASSED              [ 22%]
+tests_ai/test_validators.py::test_email[A@TEST.COM-True] PASSED          [ 25%]
+tests_ai/test_validators.py::test_password[-weak] PASSED                 [ 27%]
+tests_ai/test_validators.py::test_password[abcdef1-weak] PASSED          [ 29%]
+tests_ai/test_validators.py::test_password[abcdefgh-medium] PASSED       [ 31%]
+tests_ai/test_validators.py::test_password[12345678-medium] PASSED       [ 34%]
+tests_ai/test_validators.py::test_password[!!!!!!!!-medium] PASSED       [ 36%]
+tests_ai/test_validators.py::test_password[abcdefg1-strong] PASSED       [ 38%]
+tests_ai/test_validators.py::test_password[1!abcdef!-strong] PASSED      [ 40%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 43%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 45%]
+test_check_staff.py::test_id_conflict PASSED                             [ 47%]
+test_check_staff.py::test_same_owner_new_room PASSED                     [ 50%]
+test_check_staff.py::test_missing[email-  ] PASSED                       [ 52%]
+test_check_staff.py::test_missing[firstname--] PASSED                    [ 54%]
+test_check_staff.py::test_missing[room-\u043c\u044d\u0434\u044d\u044d\u043b\u044d\u043b \u0431\u0430\u0439\u0445\u0433v\u0439] PASSED [ 56%]
+test_check_staff.py::test_missing[ext_phone-0] PASSED                    [ 59%]
+test_check_staff.py::test_missing[education-\u043c\u044d\u0434\u044d\u044d\u043b\u044d\u043b \u0431\u0430\u0439\u0445\u0433\u04af\u0439] PASSED [ 61%]
+test_check_staff.py::test_optional_empty PASSED                          [ 63%]
+test_check_staff.py::test_invalid[staff_id-S1234-V1] PASSED              [ 65%]
+test_check_staff.py::test_invalid[email-a@x.co b@x.co-V2] PASSED         [ 68%]
+test_check_staff.py::test_invalid[email-a@@x.co-V2] PASSED               [ 70%]
+test_check_staff.py::test_invalid[ext_phone-123-V3] PASSED               [ 72%]
+test_check_staff.py::test_invalid[room-321a-V4] PASSED                   [ 75%]
+test_check_staff.py::test_invalid[hire_date-2026-09-02-V5] PASSED        [ 77%]
+test_check_staff.py::test_invalid[hire_date-2025-02-29-V5] PASSED        [ 79%]
+test_check_staff.py::test_invalid[updated_at-2026-1-01-V6] PASSED        [ 81%]
+test_check_staff.py::test_valid_formats PASSED                           [ 84%]
+test_check_staff.py::test_spelling PASSED                                [ 86%]
+test_check_staff.py::test_cyrillic PASSED                                [ 88%]
+test_check_staff.py::test_reference_mismatch PASSED                      [ 90%]
+test_check_staff.py::test_reference_match PASSED                         [ 93%]
+test_check_staff.py::test_stale PASSED                                   [ 95%]
+test_check_staff.py::test_cutoff_and_invalid PASSED                      [ 97%]
+test_check_staff.py::test_singleton PASSED                               [100%]
+
+============================= 44 passed in 0.10s ==============================

@@ -27,58 +27,99 @@ def load(path):
         return [(n, r) for n, r in enumerate(csv.DictReader(f), start=2)]
 
 
-# ------------------------------------------------------------------ Uniqueness
+OPTIONAL = {"ext_phone", "room"}
+TITLES = set("Профессор|Дэд профессор|Ахлах багш|Багш|Туслах багш|Мэргэжилтэн|Ахлах мэргэжилтэн|Нягтлан бодогч|Номын санч|Инженер|Менежер".split("|"))
+FORMATS = {
+    "staff_id": ("V1", r"S[0-9]{5}"),
+    "email": ("V2", r"[^@\s,;]+@[^@\s,;.]+(?:\.[^@\s,;.]+)+"),
+    "ext_phone": ("V3", r"[0-9]{4}"),
+    "room": ("V4", r"[0-9]{3}[а-яёөү]?"),
+}
+
+
+def missing(value):
+    return value.strip().lower().replace("v", "ү") in {"", "-", "0", "мэдээлэл байхгүй"}
+
+
+def parse_date(value):
+    if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        try:
+            return date.fromisoformat(value)
+        except ValueError:
+            return None
+
+
 def check_uniqueness(rows):
-    """Жишээ болгож U1-ийг бичиж өгсөн. U2-ийг (staff_id зөрчил) ТА нэм."""
-    found = []
-    seen = set()
+    found, seen, owners = [], set(), {}
     for n, r in rows:
-        key = tuple(r.values())
+        key = tuple(sorted(r.items()))
+        sid = r["staff_id"]
+        person = r["lastname"], r["firstname"]
         if key in seen:
-            found.append((n, "U1 яг ижил мөр"))
+            found.append((n, "U1"))
+        elif not any(map(missing, (sid, *person))) and owners.setdefault(sid, person) != person:
+            found.append((n, "U2"))
         seen.add(key)
-    # TODO U2: нэг staff_id өөр овог/нэртэй хүнд олгогдсон бол доод мөр нь зөрчил
     return found
 
 
-# ------------------------------------------------------------------ Completeness
 def check_completeness(rows):
-    # TODO: заавал талбар хоосон; орлуулагч утгууд ('0', '-', 'мэдээлэл байхгүй' ...)
-    return []
+    return [(n, "C1 " + k) for n, r in rows for k, v in r.items()
+            if missing(v) and (k not in OPTIONAL or v.strip())]
 
 
-# ------------------------------------------------------------------ Validity
 def check_validity(rows):
-    # TODO: email формат, нэг нүдэнд олон email, огноо, утас/өрөөний формат
-    return []
+    found = []
+    for n, r in rows:
+        for key, (code, pattern) in FORMATS.items():
+            if not missing(r[key]) and not re.fullmatch(pattern, r[key]):
+                found.append((n, code))
+        for key, code in (("hire_date", "V5"), ("updated_at", "V6")):
+            if missing(r[key]):
+                continue
+            day = parse_date(r[key])
+            if day is None or (key == "hire_date" and day > AS_OF):
+                found.append((n, code))
+    return found
 
 
-# ------------------------------------------------------------------ Consistency
 def check_consistency(rows):
-    # TODO: нэрэнд латин үсэг, илүү зай, хяналттай жагсаалтаас гадуур утга
-    return []
+    found = []
+    for n, r in rows:
+        for key in ("lastname", "firstname"):
+            if not missing(r[key]) and not re.fullmatch("[А-Яа-яЁёӨөҮү-]+", r[key]):
+                found.append((n, "S1 " + key))
+        if not missing(r["job_title"]) and r["job_title"] not in TITLES:
+            found.append((n, "S2"))
+        if not missing(r["education"]) and r["education"] not in {"Бакалавр", "Магистр", "Доктор"}:
+            found.append((n, "S3"))
+    return found
 
 
-# ------------------------------------------------------------------ Accuracy
 def check_accuracy(rows, units):
-    # TODO: units.csv лавлахтай тулгах. units = {"U01": "Компьютерийн ухааны тэнхим", ...}
-    return []
+    found = []
+    for n, r in rows:
+        uid, name = r["unit_id"], r["unit_name"]
+        if missing(uid):
+            continue
+        if uid not in units:
+            found.append((n, "A1"))
+        elif not missing(name) and name != units[uid]:
+            found.append((n, "A2"))
+    return found
 
 
-# ------------------------------------------------------------------ Timeliness
 def check_timeliness(rows):
-    # TODO: updated_at хуучирсан эсэх
-    return []
+    return [(n, "T1") for n, r in rows
+            if (day := parse_date(r["updated_at"])) and day < date(2024, 9, 1)]
 
 
-# ------------------------------------------------------------------ De-identification
 def k_anonymity(rows, qi=("unit_id", "job_title", "education")):
-    """Хагас таниулагч (qi) хослол нь ГАНЦХАН мөрт таарч буй (k=1) мөрийн дугаарууд."""
-    # TODO (Ажил 5в)
-    return []
+    keys = [(n, tuple(r[k] for k in qi)) for n, r in rows]
+    counts = Counter(key for _, key in keys)
+    return [n for n, key in keys if counts[key] == 1]
 
 
-# ======================================================== өөрчлөх шаардлагагүй
 DIMENSIONS = [
     ("Uniqueness", check_uniqueness), ("Completeness", check_completeness),
     ("Validity", check_validity), ("Consistency", check_consistency),
@@ -109,3 +150,4 @@ if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit("Хэрэглээ: python3 check_staff.py staff.csv units.csv")
     run(sys.argv[1], sys.argv[2])
+
